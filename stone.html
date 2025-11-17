@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html> 
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" type="text/css" href="C:\Users\BHARGAV\Desktop\html\prototype\stone.css">
+</head>
+    
+
+    <header class="header">
+        <div class="logo">
+            <img src="C:\Users\BHARGAV\Desktop\html\prototype\images\Rock_paper_scissors_Feature_img.png" alt="logo" class="logo-img" >
+            <h1>QR Code project</h1>
+        </div>
+        <div class="nav-links">
+         <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#code">Code</a></li>
+         </ul>
+        </div>
+
+    </header>
+    <section id="home">
+        <h1>HOME</h1>
+        <img src="C:\Users\BHARGAV\Desktop\html\prototype\images\maxresdefault.jpg" alt="logo" class="home-img">
+     <h1>Overview</h1>
+     <p>Stone, Paper, Scissors is a beginner-friendly Python project that helps you understand how to use logic, randomization, and user interaction. In this project, the computer becomes one player, and you (the user) are the other player.</p>
+     <h1>Stone (Rock), Paper, Scissors is a classic hand game usually played between two players. The rules are simple:</h1>
+<ol>
+    <li>Rock (Stone) beats Scissors.</li>
+    <li>Scissors beats Paper.</li>
+    <li>Paper beats Rock (Stone).</li>
+</ol>
+
+    </section>
+    <section id="about">
+        <h1>About project</h1>
+        <h2>Choices Available</h2>
+        <p>The game has three possible moves: Stone (Rock), Paper, and Scissors.</p>
+        <h2>Game Rules</h2>
+        <ul>
+           <li>Stone beats Scissors.</li>
+           <li>Scissors beats Paper.</li>
+           <li>Paper beats Stone</li>
+           <li>If both players choose the same, it’s a tie.</li>
+        </ul>
+        <h2>Game Logic</h2>
+        <ul>
+           <li>The program compares the user’s choice with the computer’s choice.</li>
+           <li>Based on the rules, it declares the result as Win, Lose, or Tie.</li>
+        </ul>
+        <h1>Input</h1>
+        <li>Ask the user to enter their choice (Stone, Paper, or Scissors).</li>
+    </section>
+
+    <main>
+        <div id="code">
+            <h1>Code</h1>
+            <h2>Sample Code of stone ,paper,scissors in Python</h2>
+            <pre>
+import random
+
+options = ("rock", "paper", "scissors")
+running = True
+
+while running:
+
+    player = None
+    computer = random.choice(options)
+
+    while player not in options:
+        player = input("Enter a choice (rock, paper, scissors): ")
+
+    print(f"Player: {player}")
+    print(f"Computer: {computer}")
+
+    if player == computer:
+        print("It's a tie!")
+    elif player == "rock" and computer == "scissors":
+        print("You win!")
+    elif player == "paper" and computer == "rock":
+        print("You win!")
+    elif player == "scissors" and computer == "paper":
+        print("You win!")
+    else:
+        print("You lose!")
+
+    if not input("Play again? (y/n): ").lower() == "y":
+        running = False
+
+print("Thanks for playing!")
+
+            </pre>
+        </div>
+    </main>
+
+</body>
+</html>

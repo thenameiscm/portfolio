@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html> 
+<head>
+    <meta charset="UTF-8">
+    <title>ATM Machine</title>
+    <link rel="stylesheet" type="text/css" href="atm.css">
+</head>
+    
+
+    <header class="header">
+        <div class="logo">
+            <h1>ATM MACHINE</h1>
+        </div>
+        <div class="nav-links">
+         <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#code">Code</a></li>
+         </ul>
+        </div>
+
+    </header>
+    <section id="home">
+        <h1>HOME</h1>
+        <img src="atm.jpg" alt="logo" class="home-img">
+     <h1>Overview</h1>
+     <p>A Java ATM project creates a command-line simulation of an Automated Teller Machine, allowing users to log in with a PIN, check account balances, withdraw and deposit funds, and view mini-statements by interacting with a console-based menu. The project uses core Java concepts like classes, objects, HashMap for storing credentials, Scanner for input, and inheritance to organize account and menu functionalities. 
+</p>
+
+    </section>
+    <section id="about">
+        <h1>About project</h1>
+        <p><b>User Authentication:</b> Users enter an ATM number and PIN to log in to the system.<br>
+                <b>Account Management:</b> Users can choose between checking and savings accounts. <br>
+                <b>Balance Inquiry:</b> Users can view their current account balance.<br> 
+               <b>Withdrawal:</b> Users can withdraw funds, with the system checking for sufficient balance and ensuring the amount is a valid denomination (e.g., a multiple of 500). <br>
+                <b>Deposit:</b> Users can deposit funds, with the system confirming the transaction and updating the balance.<br>
+                <b>Mini Statement:</b> Users can view a summary of their recent transactions.<br>
+                <b>Exit:</b> The user can exit the ATM application. </p>
+    </section>
+
+    <main>
+        <div id="code">
+            <h1>Code</h1>
+            <h2>Sample Main code</h2>
+        <code>
+            <pre>
+        package atm;
+
+        import java.util.Scanner;
+        public class AtmMain {
+
+	
+
+        private static int status;
+
+        public static void main(String[] args) {
+            
+            AtmOperationInterf op=new AtmOperationImpl();
+            int atmnumber=12345;
+            int atmpin=123;
+            Scanner sc=new Scanner(System.in);
+            System.out.println("welcome to ATM Machine!");
+            System.out.print("enter atm number: ");
+            int atmnumber1=sc.nextInt();
+            System.out.print("enter pin: ");
+            int atmpin1=sc.nextInt();
+            if((atmnumber==atmnumber1) &&(atmpin==atmpin1))
+            {
+                while(true)
+                {
+                    System.out.println("1.View Available Balance\n2.Withdraw Amount\n3.Deposit amount\n4.View MiniStatement\n5.exit");
+                    System.out.println("enter choice :");
+                    int ch=sc.nextInt();
+                    if(ch==1)
+                    {
+                        //System.out.println("View Available Balance");
+                        op.viewBalance();
+                    }
+                    else if(ch==2)
+                    {
+                        System.out.println(" Enter amount to withdrawn");
+                        double withdrawAmount=sc.nextDouble();
+                        op.withdrawAmount(withdrawAmount);
+                    }
+                    else if(ch==3)
+                    {
+                        System.out.println("Enter Amount to Deposit:");
+                        double depositAmount=sc.nextDouble();//5000
+                        op.depositAmount(depositAmount);
+                    }
+                    else if(ch==4)
+                    {
+                        op.viewMiniStatement();
+                        //System.out.println("View MiniStatement");
+                    }
+                    else if(ch==5)
+                    {
+                        System.out.println("Collect your ATM Card\n Thank you for choosing ATM Machine");
+                        System.exit(status);
+                    }
+                    else
+                    {
+                        System.out.println("Please enter correct choice");
+                    }
+                }
+            }
+            else
+            {
+                System.out.println("incorrect ATM Number or pin");
+                System.exit(status);
+            }
+        }
+
+    }
+    </pre>
+</code>
+            </div>
+        </main>
+
+</body>
+</html>
